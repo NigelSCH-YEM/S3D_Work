@@ -185,14 +185,15 @@ public:
 		Color color;
 	};
 
-	// Planets Array 
+	// Planets Array using the Planet struct to create each planet
+	// Had to make a fix because autocomplete messed the values up....
 	Planet planets[9] = 
 	{
 		{ 5.0f, 1.0f / 48.0f, 0.0f, Vector3UnitX * 0.0f, ORANGE }, // Sun
 		{ 0.5f, 1.0f / 117.0f, 1.0f / 0.5f, Vector3UnitX * 10.0f, RED }, // Mercury
-		{ 1.0f, 1.0f / 486.0f, 1.0f / 0.87f, Vector3UnitX * 20.0f, YELLOW }, // Venus
+		{ 1.0f, 1.0f / 486.0f, 1.0f / 0.8f, Vector3UnitX * 20.0f, YELLOW }, // Venus
 		{ 2.0f, 1.0f / 2.0f, 1.0f / 1.0f, Vector3UnitX * 30.0f, GREEN }, // Earth
-		{ 0.5f, 1.0f / 1.03f, 1.0f / 1.88f, Vector3UnitX * 25.0f, Color(128, 0, 32) }, // Mars
+		{ 1.5f, 1.0f / 2.2f, 1.0f / 2.0f, Vector3UnitX * 40.0f, Color(128, 0, 32) }, // Mars
 		{ 4.0f, 1.0f / 0.8f, 1.0f / 11.0f, Vector3UnitX * 50.0f, YELLOW }, // Jupiter
 		{ 3.0f, 1.0f / 1.0f, 1.0f / 29.0f, Vector3UnitX * 60.0f, ORANGE }, // Saturn
 		{ 3.5f, 1.0f / 1.6f, 1.0f / 84.0f, Vector3UnitX * 70.0f, PURPLE }, // Uranus
@@ -218,7 +219,7 @@ public:
 		Matrix proj = S3D_CameraProjMatrix(camera);
 		float time = GetTime();
 
-		// Uses the planets array to draw each planet with its own transformation matrix
+		// Uses the planets array to draw each planet with its own transformation matrix eg. 1 = sun 2 = mercury etc...
 		for (int i = 0; i < 9; i++)
 		{
 			Planet planet = planets[i];
@@ -231,146 +232,8 @@ public:
 			S3D_DrawMeshWireframes(renderer, sphere, mvp, planet.color);
 		}
 
-		//{
-		//	float sun_radius = 5.0f;
-		//	float rotation_speed = 1.0f / 48.0f;
-		//	float orbit_speed = 0.0f;
-		//	Vector3 translation = Vector3UnitX * 0.0f;
-		//	Matrix scale = MatrixScale(sun_radius, sun_radius, sun_radius);
-		//	Matrix self_rotation = MatrixRotateZ(rotation_speed * time);
-		//	Matrix orbit_radius = MatrixTranslate(translation.x, translation.y, translation.z);
-		//	Matrix orbit_rotation = MatrixRotateY(orbit_speed * time);
-		//	Matrix world = scale * self_rotation * orbit_radius * orbit_rotation;
-		//	Matrix mvp = world * view * proj;
-		//	S3D_DrawMeshWireframes(renderer, sphere, mvp, ORANGE);
-		//}	
-		//// Mercury
-		//{
-		//	float mercury_radius = 0.5f;
-		//	float rotation_speed = 1.0f / 117.0f;
-		//	float orbit_speed = 1.0f / 0.5f;
-		//	Vector3 translation = Vector3UnitX * 10.0f;
-		//	Color color = RED;
-
-		//	Matrix scale = MatrixScale(mercury_radius, mercury_radius, mercury_radius);
-		//	Matrix self_rotation = MatrixRotateZ(rotation_speed * time);
-		//	Matrix orbit_radius = MatrixTranslate(translation.x, translation.y, translation.z);
-		//	Matrix orbit_rotation = MatrixRotateY(orbit_speed * time);
-		//	Matrix world = scale * self_rotation * orbit_radius * orbit_rotation;
-		//	Matrix mvp = world * view * proj;
-		//	S3D_DrawMeshWireframes(renderer, sphere, mvp, color);
-		//}
-		//// Venus
-		//{
-		//	float venus_radius = 1.0f;
-		//	float rotation_speed = 1.0f / 486.0f;
-		//	float orbit_speed = 1.0f / 0.87f;
-		//	Vector3 translation = Vector3UnitX * 20.0f;
-		//	Color color = YELLOW;
-		//	Matrix scale = MatrixScale(venus_radius, venus_radius, venus_radius);
-		//	Matrix self_rotation = MatrixRotateZ(rotation_speed * time);
-		//	Matrix orbit_radius = MatrixTranslate(translation.x, translation.y, translation.z);
-		//	Matrix orbit_rotation = MatrixRotateY(orbit_speed * time);
-		//	Matrix world = scale * self_rotation * orbit_radius * orbit_rotation;
-		//	Matrix mvp = world * view * proj;
-		//	S3D_DrawMeshWireframes(renderer, sphere, mvp, color);
-		//}
-		//// Earth
-		//{
-		//	float earth_radius = 2.0f;
-		//	float rotation_speed = 1.0f / 2.0f;
-		//	float orbit_speed = 1.0f / 1.0f;
-		//	Vector3 translation = Vector3UnitX * 30.0f;
-		//	Color color = GREEN;
-		//	Matrix scale = MatrixScale(earth_radius, earth_radius, earth_radius);
-		//	Matrix self_rotation = MatrixRotateZ(rotation_speed * time);
-		//	Matrix orbit_radius = MatrixTranslate(translation.x, translation.y, translation.z);
-		//	Matrix orbit_rotation = MatrixRotateY(orbit_speed * time);
-		//	Matrix world = scale * self_rotation * orbit_radius * orbit_rotation;
-		//	Matrix mvp = world * view * proj;
-		//	S3D_DrawMeshWireframes(renderer, sphere, mvp, color);
-		//}
-		//// Mars
-		//{
-		//	float mars_radius = 0.5f;
-		//	float rotation_speed = 1.0f / 1.03f;
-		//	float orbit_speed = 1.0f / 1.88f;
-		//	Vector3 translation = Vector3UnitX * 25.0f;
-		//	Color color = Color(128, 0, 32); // BURGUNDY
-		//	Matrix scale = MatrixScale(mars_radius, mars_radius, mars_radius);
-		//	Matrix self_rotation = MatrixRotateZ(rotation_speed * time);
-		//	Matrix orbit_radius = MatrixTranslate(translation.x, translation.y, translation.z);
-		//	Matrix orbit_rotation = MatrixRotateY(orbit_speed * time);
-		//	Matrix world = scale * self_rotation * orbit_radius * orbit_rotation;
-		//	Matrix mvp = world * view * proj;
-		//	S3D_DrawMeshWireframes(renderer, sphere, mvp, color);
-		//}
-		//// Jupiter
-		//{
-		//	float jupiter_radius = 4.0f;
-		//	float rotation_speed = 1.0f / 0.8f;
-		//	float orbit_speed = 1.0f / 11.0f;
-		//	Vector3 translation = Vector3UnitX * 50.0f;
-		//	Color color = YELLOW;
-
-		//	Matrix scale = MatrixScale(jupiter_radius, jupiter_radius, jupiter_radius);
-		//	Matrix self_rotation = MatrixRotateZ(rotation_speed * time);
-		//	Matrix orbit_radius = MatrixTranslate(translation.x, translation.y, translation.z);
-		//	Matrix orbit_rotation = MatrixRotateY(orbit_speed * time);
-		//	Matrix world = scale * self_rotation * orbit_radius * orbit_rotation;
-		//	Matrix mvp = world * view * proj;
-		//	S3D_DrawMeshWireframes(renderer, sphere, mvp, color);
-		//}
-		//// Saturn
-		//{
-		//	float saturn_radius = 3.0f;
-		//	float rotation_speed = 1.0f / 1.0f;
-		//	float orbit_speed = 1.0f / 29.0f;
-		//	Vector3 translation = Vector3UnitX * 60.0f;
-		//	Color color = ORANGE;
-
-		//	Matrix scale = MatrixScale(saturn_radius, saturn_radius, saturn_radius);
-		//	Matrix self_rotation = MatrixRotateZ(rotation_speed * time);
-		//	Matrix orbit_radius = MatrixTranslate(translation.x, translation.y, translation.z);
-		//	Matrix orbit_rotation = MatrixRotateY(orbit_speed * time);
-		//	Matrix world = scale * self_rotation * orbit_radius * orbit_rotation;
-		//	Matrix mvp = world * view * proj;
-		//	S3D_DrawMeshWireframes(renderer, sphere, mvp, color);
-		//}
-		//// Uranus
-		//{
-		//	float uranus_radius = 3.5f;
-		//	float rotation_speed = 1.0f / 1.6f;
-		//	float orbit_speed = 1.0f / 84.0f;
-		//	Vector3 translation = Vector3UnitX * 70.0f;
-		//	Color color = PURPLE;
-		//	Matrix scale = MatrixScale(uranus_radius, uranus_radius, uranus_radius);
-		//	Matrix self_rotation = MatrixRotateZ(rotation_speed * time);
-		//	Matrix orbit_radius = MatrixTranslate(translation.x, translation.y, translation.z);
-		//	Matrix orbit_rotation = MatrixRotateY(orbit_speed * time);
-		//	Matrix world = scale * self_rotation * orbit_radius * orbit_rotation;
-		//	Matrix mvp = world * view * proj;
-		//	S3D_DrawMeshWireframes(renderer, sphere, mvp, color);
-		//}
-		//// Neptune
-		//{
-		//	float neptune_radius = 5.0f;
-		//	float rotation_speed = 1.0f / 48.0f;
-		//	float orbit_speed = 1.0f / 164.0f;
-		//	Vector3 translation = Vector3UnitX * 80.0f;
-		//	Color color = BLUE;
-
-		//	Matrix scale = MatrixScale(neptune_radius, neptune_radius, neptune_radius);
-		//	Matrix self_rotation = MatrixRotateZ(rotation_speed * time);
-		//	Matrix orbit_radius = MatrixTranslate(translation.x, translation.y, translation.z);
-		//	Matrix orbit_rotation = MatrixRotateY(orbit_speed * time);
-		//	Matrix world = scale * self_rotation * orbit_radius * orbit_rotation;
-		//	Matrix mvp = world * view * proj;
-		//	S3D_DrawMeshWireframes(renderer, sphere, mvp, color);
-		//}
-
 		// Optional challenges NOT required for Lab 4:
-		// 1. Automate planet drawing by looping through an array of planets and constructing their transformation matrices
-		// 2. Give each planet some moons!!!
+		// 1. Automate planet drawing by looping through an array of planets and constructing their transformation matrices (COMPLETE)
+		// 2. Give each planet some moons!!! 
 	}
 };
