@@ -172,31 +172,34 @@ public:
 	std::vector<Vector3> triangle_vertices;
 	std::vector<Vector3> plane_vertices;
 	std::vector<uint16_t> plane_indices;
-
+	S3D_Mesh plane;
 	S3D_Mesh sphere;
+	S3D_Mesh head;
 
 	void Load(S3D_Renderer* renderer) final
 	{
-		triangle_vertices.resize(3);
-		triangle_vertices[0] = { 0.0f, 0.5f, 0.0f };
-		triangle_vertices[1] = { -0.5f, -0.5f, 0.0f };
-		triangle_vertices[2] = { 0.5f, -0.5f, 0.0f };
+		//triangle_vertices.resize(3);
+		//triangle_vertices[0] = { 0.0f, 0.5f, 0.0f };
+		//triangle_vertices[1] = { -0.5f, -0.5f, 0.0f };
+		//triangle_vertices[2] = { 0.5f, -0.5f, 0.0f };
 
-		plane_vertices.resize(4);
-		plane_vertices[0] = { 0.75f,  0.75f, 0.0f };	// top-right
-		plane_vertices[1] = { -0.75f,  0.75f, 0.0f };	// top-left
-		plane_vertices[2] = { -0.75f, -0.75f, 0.0f };	// bottom-left
-		plane_vertices[3] = { 0.75f, -0.75f, 0.0f };	// bottom-right
+		//plane_vertices.resize(4);
+		//plane_vertices[0] = { 0.75f,  0.75f, 0.0f };	// top-right
+		//plane_vertices[1] = { -0.75f,  0.75f, 0.0f };	// top-left
+		//plane_vertices[2] = { -0.75f, -0.75f, 0.0f };	// bottom-left
+		//plane_vertices[3] = { 0.75f, -0.75f, 0.0f };	// bottom-right
 
-		plane_indices.resize(6);
-		plane_indices[0] = 0;
-		plane_indices[1] = 1;
-		plane_indices[2] = 2;
-		plane_indices[3] = 0;
-		plane_indices[4] = 2;
-		plane_indices[5] = 3;
+		//plane_indices.resize(6);
+		//plane_indices[0] = 0;
+		//plane_indices[1] = 1;
+		//plane_indices[2] = 2;
+		//plane_indices[3] = 0;
+		//plane_indices[4] = 2;
+		//plane_indices[5] = 3;
 
 		S3D_LoadMeshSphere(&sphere);
+		S3D_LoadMeshPlane(&plane);
+		S3D_LoadMeshObj(&head, "assets/meshes/head.obj");
 		TraceLog(LOG_INFO, "RENDER THIS SPHERE");
 	}
 
