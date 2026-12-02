@@ -1,4 +1,3 @@
-
 inline Matrix S3D_CameraRotationMatrix(S3D_Camera camera)
 {
 	Matrix rotation = QuaternionToMatrix(QuaternionFromEuler(camera.pitch * DEG2RAD, camera.yaw * DEG2RAD, 0.0f));
@@ -39,6 +38,7 @@ void S3D_CameraLookAt(S3D_Camera* camera, Vector3 eye, Vector3 target, Vector3 u
 
 void S3D_CameraPerspective(S3D_Camera* camera, double fov_degrees, double aspect, double near, double far)
 {
+	camera->proj = CAMERA_PERSPECTIVE;
 	camera->near = near;
 	camera->far = far;
 	camera->persp.fov = fov_degrees;
@@ -47,6 +47,7 @@ void S3D_CameraPerspective(S3D_Camera* camera, double fov_degrees, double aspect
 
 void S3D_CameraOrtho(S3D_Camera* camera, double left, double right, double bottom, double top, double near, double far)
 {
+	camera->proj = CAMERA_ORTHOGRAPHIC;
 	camera->near = near;
 	camera->far = far;
 	camera->ortho.left = left;
@@ -77,7 +78,7 @@ void S3D_CameraUpdate(S3D_Camera* camera, float speed_linear, float speed_angula
 		float dt = GetFrameTime();
 		camera->yaw -= mouse_delta.x * speed_angular * dt;
 		camera->pitch -= mouse_delta.y * speed_angular * dt;
-		
+
 		Matrix rotation = S3D_CameraRotationMatrix(*camera);
 		Vector3 local_x = { rotation.m0, rotation.m1, rotation.m2 };
 		Vector3 local_y = { rotation.m4, rotation.m5, rotation.m6 };

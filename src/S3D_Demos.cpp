@@ -169,45 +169,56 @@ public:
 class Demo5 : public Demo
 {
 public:
-	std::vector<Vector3> triangle_vertices;
-	std::vector<Vector3> plane_vertices;
-	std::vector<uint16_t> plane_indices;
+
 	S3D_Mesh plane;
 	S3D_Mesh sphere;
 	S3D_Mesh head;
+	S3D_Camera camera;
 
 	void Load(S3D_Renderer* renderer) final
 	{
-		//triangle_vertices.resize(3);
-		//triangle_vertices[0] = { 0.0f, 0.5f, 0.0f };
-		//triangle_vertices[1] = { -0.5f, -0.5f, 0.0f };
-		//triangle_vertices[2] = { 0.5f, -0.5f, 0.0f };
-
-		//plane_vertices.resize(4);
-		//plane_vertices[0] = { 0.75f,  0.75f, 0.0f };	// top-right
-		//plane_vertices[1] = { -0.75f,  0.75f, 0.0f };	// top-left
-		//plane_vertices[2] = { -0.75f, -0.75f, 0.0f };	// bottom-left
-		//plane_vertices[3] = { 0.75f, -0.75f, 0.0f };	// bottom-right
-
-		//plane_indices.resize(6);
-		//plane_indices[0] = 0;
-		//plane_indices[1] = 1;
-		//plane_indices[2] = 2;
-		//plane_indices[3] = 0;
-		//plane_indices[4] = 2;
-		//plane_indices[5] = 3;
-
-		S3D_LoadMeshSphere(&sphere);
 		S3D_LoadMeshPlane(&plane);
-		S3D_LoadMeshObj(&head, "assets/meshes/head.obj");
-		TraceLog(LOG_INFO, "RENDER THIS SPHERE");
+		S3D_LoadMeshSphere(&sphere);
+		S3D_LoadMeshObj(&head, "./assets/meshes/head.obj");
+
+		S3D_CameraLookAt(&camera, { 75.0f, 60.0f, 45.0f }, Vector3Zeros, Vector3UnitY);
+		S3D_CameraPerspective(&camera, 90.0f, renderer->width / (float)renderer->height, 0.01f, 1000.0f);
 	}
 
 	void Update(S3D_Renderer* renderer) final
 	{
 		S3D_ClearColor(renderer, BLACK);
-		Matrix rotation = MatrixScale(0.25f, 0.25f, 0.25f) * MatrixRotateY(100.0f * GetTime() * DEG2RAD);
-		S3D_DrawMeshWireframes(renderer, sphere, rotation, BLUE);
-	}
+		S3D_CameraUpdate(&camera, 50.0f, 50.0f);
 
+		Matrix view = S3D_CameraViewMatrix(camera);
+		Matrix proj = S3D_CameraProjMatrix(camera);
+		float time = GetTime();
+
+		{
+			float sun_radius = 5.0f;
+			Matrix world = MatrixScale(sun_radius, sun_radius, sun_radius);
+			Matrix mvp = world * view * proj;
+			S3D_DrawMeshWireframes(renderer, head, mvp, ORANGE);
+		}
+
+		{
+			float mercury_radius = 0.5f;
+			float rotation_speed = 1.0f / 117.0f;
+			float orbit_speed = 1.0f / 0.5f;
+			Vector3 translation = Vector3UnitX * 10.0f;
+			Color color = RED;
+
+			Matrix scale = MatrixScale(mercury_radius, mercury_radius, mercury_radius);
+			Matrix self_rotation = MatrixRotateZ(rotation_speed * time);
+			Matrix orbit_radius = MatrixTranslate(translation.x, translation.y, translation.z);
+			Matrix orbit_rotation = MatrixRotateY(orbit_speed * time);
+			Matrix world = scale * self_rotation * orbit_radius * orbit_rotation;
+			Matrix mvp = world * view * proj;
+			S3D_DrawMeshWireframes(renderer, sphere, mvp, color);
+		}
+
+		// Optional challenges NOT required for Lab 4:
+		// 1. Automate planet drawing by looping through an array of planets and constructing their transformation matrices
+		// 2. Give each planet some moons!!!
+	}
 };
