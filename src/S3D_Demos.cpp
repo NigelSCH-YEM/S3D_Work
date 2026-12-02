@@ -185,7 +185,7 @@ public:
 		Color color;
 	};
 
-	// Planets Array
+	// Planets Array 
 	Planet planets[9] = 
 	{
 		{ 5.0f, 1.0f / 48.0f, 0.0f, Vector3UnitX * 0.0f, ORANGE }, // Sun
@@ -218,6 +218,7 @@ public:
 		Matrix proj = S3D_CameraProjMatrix(camera);
 		float time = GetTime();
 
+		// Uses the planets array to draw each planet with its own transformation matrix
 		for (int i = 0; i < 9; i++)
 		{
 			Planet planet = planets[i];
