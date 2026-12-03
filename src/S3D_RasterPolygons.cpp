@@ -110,6 +110,25 @@ void S3D_DrawMesh(S3D_Renderer* renderer, const S3D_Mesh& mesh, S3D_UniformData 
 				position = Vector3Clamp(position, Vector3Zeros, Vector3Ones);
 				normal = Vector3Clamp(normal, Vector3Zeros, Vector3Ones);
 
+				/*Vector3 ndc0 = v0.position;
+				Vector3 ndc1 = v1.position;
+				Vector3 ndc2 = v2.position;*/
+
+				float Buffx = v0.ndc.z * bc.x;
+				float Buffy = v1.ndc.z * bc.y;
+				float Buffz = v2.ndc.z * bc.z;
+				
+				float depth = Buffx + Buffy + Buffz;
+
+				if (depth > S3D_GetPixelDepth(renderer->depth_buffer, x, y))
+				{
+					continue;
+				}
+				else
+				{
+					S3D_SetPixelDepth(renderer->depth_buffer, x, y, depth);
+				}
+
 				// Makes colors inaccurate but pretty:
 				//normal *= 0.5f;
 				//normal += Vector3Ones * 0.5f;

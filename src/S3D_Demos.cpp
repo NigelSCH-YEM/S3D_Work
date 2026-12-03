@@ -256,6 +256,7 @@ public:
 	void Update(S3D_Renderer* renderer) final
 	{
 		S3D_ClearColor(renderer, BLACK);
+		S3D_ClearDepth(renderer, 1.0f);
 		S3D_CameraUpdate(&camera, 50.0f, 50.0f);
 
 		Matrix view = S3D_CameraViewMatrix(camera);
