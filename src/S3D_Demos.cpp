@@ -242,43 +242,14 @@ class Demo6 : public Demo
 {
 public:
 
-	S3D_Mesh plane;
-	S3D_Mesh sphere;
-	S3D_Mesh head;
+	S3D_Mesh mesh;
 	S3D_Camera camera;
-
-	// Planet struct for creation
-	struct Planet
-	{
-		float radius;
-		float rotation_speed;
-		float orbit_speed;
-		Vector3 translation;
-		Color color;
-	};
-
-	// Planets Array using the Planet struct to create each planet
-	// Had to make a fix because autocomplete messed the values up....
-	Planet planets[9] =
-	{
-		{ 5.0f, 1.0f / 48.0f, 0.0f, Vector3UnitX * 0.0f, ORANGE }, // Sun
-		{ 0.5f, 1.0f / 117.0f, 1.0f / 0.5f, Vector3UnitX * 10.0f, RED }, // Mercury
-		{ 1.0f, 1.0f / 486.0f, 1.0f / 0.8f, Vector3UnitX * 20.0f, YELLOW }, // Venus
-		{ 2.0f, 1.0f / 2.0f, 1.0f / 1.0f, Vector3UnitX * 30.0f, GREEN }, // Earth
-		{ 1.5f, 1.0f / 2.2f, 1.0f / 2.0f, Vector3UnitX * 40.0f, Color(128, 0, 32) }, // Mars
-		{ 4.0f, 1.0f / 0.8f, 1.0f / 11.0f, Vector3UnitX * 50.0f, YELLOW }, // Jupiter
-		{ 3.0f, 1.0f / 1.0f, 1.0f / 29.0f, Vector3UnitX * 60.0f, ORANGE }, // Saturn
-		{ 3.5f, 1.0f / 1.6f, 1.0f / 84.0f, Vector3UnitX * 70.0f, PURPLE }, // Uranus
-		{ 5.0f, 1.0f / 48.0f, 1.0f / 164.0f, Vector3UnitX * 80.0f, BLUE } // Neptune
-	};
 
 	void Load(S3D_Renderer* renderer) final
 	{
-		S3D_LoadMeshPlane(&plane);
-		S3D_LoadMeshSphere(&sphere);
-		S3D_LoadMeshObj(&head, "./assets/meshes/head.obj");
+		S3D_LoadMeshSphere(&mesh);
 
-		S3D_CameraLookAt(&camera, { 75.0f, 60.0f, 45.0f }, Vector3Zeros, Vector3UnitY);
+		S3D_CameraLookAt(&camera, { 0.0f, 0.0f, 10.0f }, Vector3Zeros, Vector3UnitY);
 		S3D_CameraPerspective(&camera, 90.0f, renderer->width / (float)renderer->height, 0.01f, 1000.0f);
 	}
 
@@ -289,23 +260,18 @@ public:
 
 		Matrix view = S3D_CameraViewMatrix(camera);
 		Matrix proj = S3D_CameraProjMatrix(camera);
-		float time = GetTime();
 
-		// Uses the planets array to draw each planet with its own transformation matrix eg. 1 = sun 2 = mercury etc...
-		for (int i = 0; i < 9; i++)
 		{
-			Planet planet = planets[i];
-			Matrix scale = MatrixScale(planet.radius, planet.radius, planet.radius);
-			Matrix self_rotation = MatrixRotateZ(planet.rotation_speed * time);
-			Matrix orbit_radius = MatrixTranslate(planet.translation.x, planet.translation.y, planet.translation.z);
-			Matrix orbit_rotation = MatrixRotateY(planet.orbit_speed * time);
-			Matrix world = scale * self_rotation * orbit_radius * orbit_rotation;
+			Matrix world = MatrixIdentity();
 			Matrix mvp = world * view * proj;
-			S3D_DrawMeshWireframes(renderer, sphere, mvp, planet.color);
+
+			S3D_UniformData uniform{};
+			uniform.world = world;
+			uniform.normal = MatrixTranspose(MatrixInvert(Matrix3x3(world))); // <-- explained later
+			uniform.mvp = mvp;
+			//S3D_DrawMeshWireframes(renderer, sphere, mvp, RED);
+			S3D_DrawMesh(renderer, mesh, uniform, nullptr);
 		}
 
-		// Optional challenges NOT required for Lab 4:
-		// 1. Automate planet drawing by looping through an array of planets and constructing their transformation matrices (COMPLETE)
-		// 2. Give each planet some moons!!! 
 	}
 };
